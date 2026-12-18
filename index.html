@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardy Wang</title>
+<meta name="description" content="Jintong (Hardy) Wang — student researcher, Ohio University osteoarthritis lab. Albany, Ohio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful student who made his own opportunities, writing plainly
+   IDEA: a single sheet of warm paper pinned to a board, read in one look
+   PICTURE: the page itself, dense and ordered, nothing to scroll past
+   COLOUR & TYPE: cream #faf6ef, ink #22201c, one ochre-red accent; Fraunces + Karla
+   LAYOUT: header rule, then a narrow left rail against two wider columns */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#faf6ef,#191714);
+  --ink:light-dark(#22201c,#f0ebe2);
+  --mute:light-dark(#6d665c,#a39c91);
+  --line:light-dark(#ddd5c6,#38342d);
+  --accent:#b0502b;
+  --tint:light-dark(#f2ece0,#211e1a);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font:400 clamp(11px,min(.95vw,1.62vh),13.4px)/1.42 Karla,"Trebuchet MS",sans-serif;
+  padding:clamp(14px,min(2vw,2.4vh),30px) clamp(18px,3vw,46px);
+  max-width:1500px;margin:0 auto;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:.5px}
+a:hover{color:var(--accent)}
+
+/* header */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);padding-bottom:10px}
+h1{font:600 clamp(26px,min(3.6vw,6.2vh),50px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+h1 small{display:block;font:400 clamp(11px,1vw,13px)/1.3 Karla,sans-serif;color:var(--mute);
+  letter-spacing:.14em;text-transform:uppercase;margin-top:7px}
+.contact{text-align:right;font-size:.95em;line-height:1.75;white-space:nowrap}
+.contact span{color:var(--mute)}
+
+/* columns */
+main{display:grid;grid-template-columns:0.84fr 1.18fr 1.18fr;gap:0 clamp(16px,2.2vw,32px);
+  margin-top:clamp(10px,min(1.4vw,1.7vh),18px)}
+main > div{display:flex;flex-direction:column;gap:clamp(9px,min(1.2vw,1.5vh),16px)}
+main > div + div{border-left:1px solid var(--line);padding-left:clamp(18px,2.4vw,34px)}
+
+h2{font:700 .78em/1 Karla,sans-serif;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:6px}
+.item + .item{margin-top:8px}
+h3{font:600 1.17em/1.2 Fraunces,Georgia,serif}
+.meta{color:var(--mute);font-size:.92em;margin-top:1px}
+ul{list-style:none;padding:0;margin-top:4px}
+li{padding-left:11px;position:relative;margin-top:3px}
+li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent);opacity:.65}
+b{font-weight:700}
+.k{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;font-size:.96em}
+.k dt{color:var(--mute);white-space:nowrap}
+.k dd{margin:0}
+.off{background:var(--tint);border-radius:10px;padding:12px 14px;margin-top:auto}
+.off h2{color:var(--ink)}
+.off p{margin-top:4px}
+footer{border-top:1px solid var(--line);margin-top:clamp(9px,1.3vh,16px);padding-top:7px;
+  color:var(--mute);font-size:.88em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:860px){
+  body{font-size:14px;padding:22px 20px 40px}
+  main{grid-template-columns:1fr;gap:22px}
+  main > div + div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
+  .contact{text-align:left}
+  .off{margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Jintong (Hardy) Wang
+    <small>Albany, Ohio &nbsp;·&nbsp; Alexander High School, class of 2029</small>
+  </h1>
+  <p class="contact">
+    <a href="mailto:wanghardy10@gmail.com">wanghardy10@gmail.com</a><br>
+    <span>740-249-5289</span><br>
+    <a href="https://github.com/h-ardy">github.com/h-ardy</a>
+  </p>
+</header>
+
+<main>
+
+  <!-- LEFT RAIL -->
+  <div>
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <h3>Alexander High School</h3>
+        <p class="meta">Albany, OH &nbsp;·&nbsp; 2025–2029</p>
+        <dl class="k">
+          <dt>Rank</dt><dd>1 of ~70</dd>
+          <dt>GPA</dt><dd>4.0 unweighted, 5.0 weighted</dd>
+          <dt>ACT</dt><dd>32, taken in 8th grade</dd>
+        </dl>
+        <ul>
+          <li>My school offers no AP courses, so I self-studied <b>AP Calculus AB (5), Biology (5), Computer Science A (4)</b> as a freshman. Now doing the same for AP Chemistry, Microeconomics and Calculus BC.</li>
+          <li>College Credit Plus: Calculus I in 8th grade, Statistics I at Ohio University.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Honors</h2>
+      <ul>
+        <li>NACLO Invitational Round, freshman year</li>
+        <li>AIME qualifier (AMC 10: 117)</li>
+        <li>Piano: Juilliard Pre-College finalist; state champion; Denison International semifinalist</li>
+        <li>Science Olympiad: 7th at state, Wright Stuff</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <p>Java, R, PyTorch, HTML. Histology scoring (OARSI/Mankin), microCT, statistics in R.</p>
+    </section>
+
+    <section class="off">
+      <h2>Off the resume</h2>
+      <p>I grew up in rural Appalachian Ohio, where almost nothing on this page was offered to me. I started the puzzle circle because no one else was going to.</p>
+      <p>Twelve years of piano, best accompanist across schools from five states. I keep chickens, fish when I can, and run <b>Beyond the 5</b>, a podcast on self-studying APs with no teacher.</p>
+    </section>
+  </div>
+
+  <!-- MIDDLE -->
+  <div>
+    <section>
+      <h2>Research</h2>
+      <div class="item">
+        <h3>Student Researcher, Osteoarthritis Lab</h3>
+        <p class="meta">Ohio University, Athens, OH &nbsp;·&nbsp; 2024–present</p>
+        <ul>
+          <li>Testing whether AI can predict histological OARSI grade from microCT, using paired CT and histology from the same mouse knees at 8 and 12 months across growth hormone genotypes.</li>
+          <li>Did the histology image analysis and statistics for a published paper on post-traumatic OA.</li>
+          <li>Built 2 posters for graduate-level symposiums on growth hormone antagonism and joint protection.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>First Author, Machine Learning in Pathology</h3>
+        <p class="meta">The Ohio State University, Columbus, OH &nbsp;·&nbsp; 2025–2026</p>
+        <ul>
+          <li>Published <b>"Machine learning in pathology and clinical laboratory medicine: a narrative review"</b> with Dr. Jieli Li (JLPM, 2026).</li>
+          <li>First author on a manuscript in preparation: a model that catches labeling errors in troponin testing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Building</h2>
+      <div class="item">
+        <h3>Cognate</h3>
+        <p class="meta">Desktop app, in development &nbsp;·&nbsp; 2026</p>
+        <ul>
+          <li>Turns raw microCT and histology data into checked measurements and a methods paragraph. Tested code does the math; a person approves every result.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>GridAid</h3>
+        <p class="meta">Hack Club Capitol, Washington, DC &nbsp;·&nbsp; 2026</p>
+        <ul>
+          <li>1 of 60 teens accepted. Led product and UI for a backup power siting map, team of four; entered solo in the 2026 Congressional App Challenge. <a href="https://gridaid.onrender.com/#c=39009">See it</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT -->
+  <div>
+    <section>
+      <h2>Leadership</h2>
+      <div class="item">
+        <h3>Founder &amp; President, Appalachian Puzzle Circle</h3>
+        <p class="meta">Albany, OH &nbsp;·&nbsp; 2025–present</p>
+        <ul>
+          <li>Ran 7 open events in year one: 4 at the Wells Library for elementary students, 3 for older kids.</li>
+          <li>Recruited 10+ volunteer instructors plus a professor and doctoral advisors.</li>
+          <li>Wrote the grant applications and won <b>$1,000</b> from the Nelsonville Community Foundation.</li>
+          <li>Launching a math program for rural Appalachian students: 10 kids, weekly on Zoom and monthly in person, working toward Math Kangaroo.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Chapter President, Melodies 4 Medicine</h3>
+        <p class="meta">Albany, OH &nbsp;·&nbsp; 2025–present</p>
+        <ul>
+          <li>Hosted 3 open events reaching 50+ people.</li>
+          <li>Played piano and ran a fundraiser at Ohio University's Lunar New Year Festival, raising <b>$300+</b> for Nationwide Children's Hospital.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Also</h2>
+      <ul>
+        <li>Accepted to the <b>Harvard Undergraduate Ventures-TECH</b> summer program as an 8th grader.</li>
+        <li><b>Night Shift</b>: Most Impactful Award at High School I/O 2026, a game played with webcam face and hand tracking. <a href="https://github.com/h-ardy/night-shift">Code</a></li>
+        <li><b>Hack Club Fellows Fund</b>, 2026: ten weeks of mentorship, then a final week in San Francisco.</li>
+        <li><b>Campersand</b> math camp, 2026, with mentors from DeepMind, Berkeley and MIT.</li>
+        <li>Varsity soccer; previously JV and junior high captain. Yearbook marketing.</li>
+      </ul>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <span>Jintong (Hardy) Wang &nbsp;·&nbsp; Albany, Ohio</span>
+  <span><a href="mailto:wanghardy10@gmail.com">wanghardy10@gmail.com</a></span>
+</footer>
+
+</body>
+</html>
