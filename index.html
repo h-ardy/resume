@@ -80,11 +80,33 @@ section{padding:84px 0 0}
 .card ul{list-style:none}
 .card li{position:relative;padding-left:16px;margin-top:6px;font-size:16px}
 .card li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ochre-soft)}
-.paper{background:var(--sage);border-color:#cfd8c0}
-.paper .quote{padding:34px 28px 4px;font:italic 400 27px/1.25 var(--display);color:#2f3a24;min-height:200px;display:flex;align-items:center}
-.paper .quote::before{content:"\201C";font-size:70px;line-height:0;color:var(--moss);margin-right:4px;transform:translateY(18px)}
-.tag{display:inline-block;margin-top:10px;font-size:14px;font-weight:600}
-
+.wide{grid-column:1/-1;display:grid;grid-template-columns:1.05fr 1fr;align-items:center}
+.shotlink{display:block;padding:22px 0 22px 22px}
+.shotlink img,.shot img{object-position:top left!important}
+.shotlink img{width:100%;border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 22px rgba(60,40,20,.10);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.shotlink:hover img{transform:translateY(-3px) rotate(-.4deg)}
+.shot{background:#fff;border-bottom:1px solid var(--rule)}
+.shot a{display:block;overflow:hidden}
+.shot a:hover img{transform:scale(1.03)}
+.kicker{font:italic 500 17px var(--display);color:var(--ochre);margin-bottom:4px}
+.wide h3{font-size:24px}
+.go{display:inline-block;margin-top:12px;font-weight:700;font-size:15px;color:var(--ochre);text-decoration:none}
+.go::after{content:" \2192"}
+.go:hover{text-decoration:underline}
+.build{grid-template-columns:1fr;background:var(--paper-2)}
+.build .hacks{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card.build .hacks li{border:0;margin:0;padding:0}
+.hacks{list-style:none}
+.card .hacks li{padding:0 0 14px;margin:0 0 14px;border-bottom:1px dashed var(--rule)}
+.card .hacks li::before{display:none}
+.card .hacks li:last-child{border:0;margin:0;padding:0}
+.hacks b{display:block;font:600 19px var(--display)}
+.hacks span{font-size:15px;color:var(--ink-2)}
+.log{list-style:none;border-left:2px solid var(--ochre-soft);margin-left:6px}
+.log li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:10px 0 10px 22px;position:relative}
+.log li::before{content:"";position:absolute;left:-7px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ochre)}
+.log time{font:italic 500 17px var(--display);color:var(--ochre)}
+.log p{font-size:16.5px}
 /* honors */
 .honors{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule)}
 .honors div{padding:24px 26px 6px 0}
@@ -123,6 +145,8 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:860px){
+  .wide,.build .hacks{grid-template-columns:1fr}.shotlink{padding:18px 18px 0}
+  .log li{grid-template-columns:1fr;gap:2px}
   .hero{grid-template-columns:1fr;gap:40px;padding-top:36px}
   .polaroid{max-width:280px;grid-row:1}
   .facts{grid-template-columns:repeat(2,auto);gap:14px 34px}
@@ -133,7 +157,7 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
   nav ul{gap:16px}
   .contact img{height:460px}
 }
-@media (max-width:520px){nav ul li:nth-child(3){display:none}.photos{height:200px}}
+@media (max-width:520px){nav ul li:nth-child(n+3):not(:last-child){display:none}.photos{height:200px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
   .track span:nth-child(n+12){display:none}
@@ -147,9 +171,10 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
 <nav id="nav"><div class="wrap">
   <a class="mark" href="#top">Hardy Wang<span>.</span></a>
   <ul>
-    <li><a href="#work">Work</a></li>
+    <li><a href="#work">Research</a></li>
+    <li><a href="#hackathons">Hackathons</a></li>
+    <li><a href="#updates">Lately</a></li>
     <li><a href="#honors">Honors</a></li>
-    <li><a href="#school">School</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </div></nav>
@@ -160,9 +185,9 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
     <h1>I'm Hardy Wang.<small>Jintong (Hardy) Wang &nbsp;·&nbsp; Alexander High School, class of 2029</small></h1>
     <p class="bio">I grew up in rural Appalachian Ohio, where almost nothing below was offered to me, so I went and found it. I do osteoarthritis research at Ohio University, build software for lab scientists, and run a free math puzzle circle for kids in my county.</p>
     <div class="facts">
-      <div><b>1 of ~70</b><span>class rank</span></div>
+      <div><b>1 of 76</b><span>class rank</span></div>
       <div><b>4.0 / 5.0</b><span>GPA, unweighted / weighted</span></div>
-      <div><b>32</b><span>ACT, in 8th grade</span></div>
+      <div><b>32</b><span>ACT in 8th grade; retaking</span></div>
       <div><b>3</b><span>APs self-studied</span></div>
     </div>
     <div class="links">
@@ -178,7 +203,7 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
 </header>
 
 <div class="strip" aria-label="Places and programs on this page">
-  <p class="label">along the way</p>
+  <p class="label">featured</p>
   <div class="track" aria-hidden="true"></div>
 </div>
 
@@ -186,8 +211,8 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
 
 <section id="work">
   <div class="head reveal">
-    <h2>Selected <em>work</em></h2>
-    <p>Research, things I build, and the programs I started at home.</p>
+    <h2>Research <em>&amp; papers</em></h2>
+    <p>Two published papers so far.</p>
   </div>
   <div class="work">
 
@@ -195,47 +220,81 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
       <div class="photos"><button data-cap="Research posters"><img src="img/posters.jpg" alt="Hardy with a group in front of research posters" loading="lazy"></button></div>
       <div class="body">
         <h3>Osteoarthritis Lab, Student Researcher</h3>
-        <p class="meta">Ohio University, Athens, OH &nbsp;·&nbsp; 2024–present</p>
+        <p class="meta">Ohio University, Zhu Lab &nbsp;·&nbsp; 2024–present, joined in 8th grade</p>
         <ul>
           <li>Testing whether AI can predict histological OARSI grade from microCT, using paired CT and histology from the same mouse knees.</li>
-          <li>Did the histology image analysis and statistics for a published paper on post-traumatic OA, and built 2 posters for graduate-level symposiums.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="card paper reveal">
-      <p class="quote">Machine learning in pathology and clinical laboratory medicine: a narrative review</p>
-      <div class="body">
-        <h3>First Author, with Dr. Jieli Li</h3>
-        <p class="meta">The Ohio State University &nbsp;·&nbsp; JLPM, 2026</p>
-        <ul>
-          <li>Also first author on a manuscript in preparation: a model that catches labeling errors in troponin testing.</li>
+          <li>Did the histological image analysis and statistics for a published paper on post-traumatic OA, and built 2 posters for graduate-level symposiums.</li>
         </ul>
       </div>
     </article>
 
     <article class="card reveal">
-      <div class="photos"><button data-cap="Cognate"><img src="img/cognate.jpg" alt="A 3D bone render from the Cognate project" loading="lazy"></button></div>
+      <div class="photos shot"><a href="https://jlpm.amegroups.org/article/view/10964/html" aria-label="Read the review in JLPM"><img src="img/paper-jlpm.jpg" alt="Journal page for the machine learning in pathology review, authors Jintong Wang and Jieli Li" loading="lazy"></a></div>
       <div class="body">
-        <h3>Cognate</h3>
-        <p class="meta">Desktop app, in development &nbsp;·&nbsp; 2026</p>
+        <h3>Machine Learning in Pathology, First Author</h3>
+        <p class="meta">The Ohio State University, with Dr. Jieli Li &nbsp;·&nbsp; 2025–2026</p>
         <ul>
-          <li>Turns raw microCT and histology data into checked measurements and a methods paragraph. Tested code does the math; a person approves every result.</li>
+          <li>Wrote a narrative review of machine learning across pathology and clinical lab medicine, published in JLPM in April 2026. <a href="https://jlpm.amegroups.org/article/view/10964/html">Read it</a></li>
+          <li>First author on a second manuscript in preparation: a model that catches labeling errors in troponin testing.</li>
         </ul>
       </div>
     </article>
 
+    <article class="card wide reveal">
+      <a class="shotlink" href="https://pubmed.ncbi.nlm.nih.gov/43068723/"><img src="img/paper-oac.jpg" alt="PubMed page for the growth hormone paper, Jintong Wang listed as fourth author" loading="lazy"></a>
+      <div class="body">
+        <p class="kicker">Published, November 2026</p>
+        <h3>Growth hormone signaling regulates sex-specific susceptibility to post-traumatic joint degeneration and pain</h3>
+        <p class="meta">Ren S, Sukul A, Liu H, <b>Wang J</b>, Binoy A, Berryman DE, Kopchick JJ, Zhu S. <i>Osteoarthritis and Cartilage</i>, 2026</p>
+        <ul><li>4th author. I did the histological image analysis and statistics.</li></ul>
+        <a class="go" href="https://pubmed.ncbi.nlm.nih.gov/43068723/">Read the paper</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="hackathons">
+  <div class="head reveal">
+    <h2>Hackathon <em>experience</em></h2>
+    <p>Where I learned I like running product.</p>
+  </div>
+  <div class="work">
     <article class="card reveal">
       <div class="photos"><button data-cap="The first GridAid sketch"><img src="img/gridaid-sketch.jpg" alt="Whiteboard sketch of the GridAid app" loading="lazy"></button></div>
       <div class="body">
         <h3>GridAid</h3>
         <p class="meta">Hack Club Capitol, Washington, DC &nbsp;·&nbsp; 2026</p>
         <ul>
-          <li>1 of 60 teens accepted. Led product and UI for a backup power siting map, team of four; entered solo in the 2026 Congressional App Challenge. <a href="https://gridaid.onrender.com/#c=39009">See it</a></li>
+          <li>1 of 60 teens accepted. Led product and UI for a backup power siting map, team of four.</li>
+          <li>Rebuilt it solo for the 2026 Congressional App Challenge. <a href="https://gridaid.onrender.com/#c=39009">See it</a></li>
         </ul>
       </div>
     </article>
+    <article class="card reveal">
+      <div class="body">
+        <ul class="hacks">
+          <li><b>Excellence Award</b><span>Veritas AI International High School Hackathon &nbsp;·&nbsp; November 2026</span></li>
+          <li><b>Most Impactful Award</b><span>High School I/O, Columbus &nbsp;·&nbsp; 2026. Night Shift, a game played with webcam face and hand tracking. <a href="https://github.com/h-ardy/night-shift">Code</a></span></li>
+          <li><b>Certificate of Achievement</b><span>Hack Club, Congressional App Challenge 2026, for building, deploying and open-sourcing GridAid</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="card wide build reveal">
+      <div class="body"><p class="kicker">Also building</p><ul class="hacks">
+        <li><b>Cognate</b><span>Desktop app, in development. Turns raw microCT and histology data into checked measurements and a methods paragraph; a person approves every result.</span></li>
+        <li><b>Nod</b><span>An open-source Bluetooth key with a screen for approving or denying an AI agent's requests. Soldered it and 3D-printed the case. <a href="https://github.com/h-ardy/nod">Code</a></span></li>
+      </ul></div>
+    </article>
+  </div>
+</section>
 
+<section id="leading">
+  <div class="head reveal">
+    <h2>Started <em>at home</em></h2>
+    <p>Our school has no gifted program, so I built one.</p>
+  </div>
+  <div class="work">
     <article class="card reveal">
       <div class="photos">
         <button data-cap="Albany Puzzle Circle"><img src="img/puzzle-door.jpg" alt="Kids at the Albany Puzzle Circle" loading="lazy"></button>
@@ -250,7 +309,6 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
         </ul>
       </div>
     </article>
-
     <article class="card reveal">
       <div class="photos"><button data-cap="Melodies 4 Medicine"><img src="img/m4m-table.jpg" alt="A Melodies 4 Medicine event table" loading="lazy" style="object-position:50% 45%"></button></div>
       <div class="body">
@@ -261,13 +319,26 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
         </ul>
       </div>
     </article>
-
   </div>
+</section>
+
+<section id="updates">
+  <div class="head reveal">
+    <h2>What I've <em>done lately</em></h2>
+  </div>
+  <ol class="log reveal">
+    <li><time>Dec 2026</time><p>Accepted to the <b>Hack Club Fellows Fund</b>: ten weeks of mentorship, then a final week in San Francisco.</p></li>
+    <li><time>Nov 2026</time><p>My lab's growth hormone paper came out in <a href="https://pubmed.ncbi.nlm.nih.gov/43068723/">Osteoarthritis and Cartilage</a>. I did the histology analysis and statistics.</p></li>
+    <li><time>Nov 2026</time><p>Won an Excellence Award at the Veritas AI International High School Hackathon.</p></li>
+    <li><time>Oct 2026</time><p>Submitted GridAid to the Congressional App Challenge.</p></li>
+    <li><time>Apr 2026</time><p>My first-author review was published in <a href="https://jlpm.amegroups.org/article/view/10964/html">JLPM</a>.</p></li>
+    <li><time>Now</time><p>Training our Math Captains team for Math Kangaroo on March 18, 2027, and building Nod.</p></li>
+  </ol>
 </section>
 
 <section id="honors">
   <div class="head reveal">
-    <h2>Honors <em>&amp; more</em></h2>
+    <h2>Honors <em>&amp; awards</em></h2>
   </div>
   <div class="honors reveal">
     <div>
@@ -275,7 +346,7 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
       <ul>
         <li>NACLO Invitational Round, freshman year</li>
         <li>AIME qualifier (AMC 10: 117)</li>
-        <li><b>Night Shift</b>: Most Impactful Award, High School I/O 2026. <a href="https://github.com/h-ardy/night-shift">Code</a></li>
+        <li>AP Scholar</li>
         <li>Science Olympiad: 7th at state, Wright Stuff</li>
       </ul>
     </div>
@@ -283,17 +354,20 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
       <h3>Programs</h3>
       <ul>
         <li><b>Hack Club Fellows Fund</b>, 2026</li>
-        <li><b>Campersand</b> math camp, 2026</li>
+        <li><b>Campersand</b> math camp, 2026, with mentors from DeepMind, Berkeley and MIT</li>
         <li>Harvard Undergraduate Ventures-TECH, accepted as an 8th grader</li>
         <li>Hack Club Capitol, 1 of 60</li>
       </ul>
     </div>
     <div>
-      <h3>Just for fun</h3>
+      <h3>Piano</h3>
       <ul>
-        <li>Piano: <b>Juilliard Pre-College finalist</b>, state champion, Denison International semifinalist</li>
-        <li>Host of <b>Beyond the 5</b>, a podcast on self-studying APs</li>
-        <li>Varsity soccer. I keep chickens and fish when I can.</li>
+        <li><b>Juilliard Pre-College finalist</b></li>
+        <li>OhioMTA Buckeye State Auditions, 1st place (2021)</li>
+        <li>Tell School of Music International Piano Competition, 3rd place (2021)</li>
+        <li>MTNA Ohio, Honorable Mention, Junior Piano (2023)</li>
+        <li>Denison International semifinalist; Best Accompanist at Music in the Parks</li>
+        <li>OhioMTA scholarships, 2022 and 2025</li>
       </ul>
     </div>
   </div>
@@ -304,8 +378,8 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
       <p>Self-studied AP Calculus AB (5), Biology (5) and Computer Science A (4) as a freshman. Now doing the same for AP Chemistry, Microeconomics and Calculus BC. College Credit Plus: Calculus I in 8th grade, Statistics I at Ohio University.</p>
     </div>
     <div style="background:var(--sage)">
-      <h3>Tools I use</h3>
-      <p>Java, R, PyTorch, HTML. Histology scoring (OARSI/Mankin), microCT, statistics in R.</p>
+      <h3>Tools, and the rest</h3>
+      <p>Python, Java, R, PyTorch, HTML. Histology scoring (OARSI/Mankin), microCT, soldering, 3D printing. Off the clock: varsity soccer, the <b>Beyond the 5</b> podcast on self-studying APs, chickens, fishing.</p>
     </div>
   </div>
 </section>
@@ -332,7 +406,7 @@ dialog button{all:unset;cursor:pointer;color:#fff;font:400 34px/1 var(--display)
 <dialog id="lb"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""><p></p></dialog>
 
 <script>
-const names=["Ohio University","The Ohio State University","JLPM","Hack Club Capitol","Hack Club Fellows Fund","High School I/O","Congressional App Challenge","Juilliard Pre-College","Harvard Ventures-TECH","Campersand","NACLO","AIME","Nelsonville Community Foundation","Nationwide Children's Hospital"];
+const names=["Ohio University","The Ohio State University","JLPM","Osteoarthritis and Cartilage","Hack Club Capitol","Hack Club Fellows Fund","High School I/O","Congressional App Challenge","Juilliard Pre-College","Harvard Ventures-TECH","Veritas AI Hackathon","Campersand","NACLO","AIME","Nelsonville Community Foundation","Nationwide Children's Hospital"];
 const t=document.querySelector(".track");
 t.innerHTML=[...names,...names].map(n=>`<span>${n}</span>`).join("");
 const nav=document.getElementById("nav");
