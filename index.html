@@ -34,6 +34,22 @@ p+p{margin-top:14px}
 .papers a:hover img{transform:translateY(-2px)}
 .papers b{display:block;font-weight:500;color:var(--ink)}
 .papers a:hover b{color:var(--accent)}
+details{margin-top:12px}
+details summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--soft);user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .25s ease;margin-right:2px}
+details[open] summary::before{transform:rotate(45deg) translate(-2px,-1px)}
+details summary:hover{color:var(--accent)}
+details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.more{margin:10px 0 4px 3px;padding:2px 0 2px 18px;border-left:1.5px solid var(--rule);font-size:16.5px;line-height:1.6}
+.more p+p,.more ul+p,.more p+ul{margin-top:10px}
+.more ul{padding-left:18px}
+.more li{margin:3px 0}
+.more b{font-weight:500}
+.more .k{display:block;font-style:italic;color:var(--accent);margin-top:12px;font-size:15.5px}
+.more .k:first-child{margin-top:4px}
+details[open] .more{animation:drop .3s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 ul.log{list-style:none}
 ul.log li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:3px 0}
 ul.log time{color:var(--soft);font-size:16px;padding-top:2px}
@@ -63,7 +79,21 @@ dialog button{all:unset;cursor:pointer;color:#fff;font-size:32px;padding:6px 12p
 
 <h2>research</h2>
 <p>I've worked in the Zhu Lab at Ohio University since 8th grade, studying osteoarthritis in mouse knees. I did the histology analysis and statistics for our paper on growth hormone and post-traumatic joint degeneration, published in <a href="https://pubmed.ncbi.nlm.nih.gov/43068723/">Osteoarthritis and Cartilage</a>. Now I'm testing whether AI can predict histological OARSI grade from microCT.</p>
+<details><summary>more on the lab</summary><div class="more">
+<span class="k">the published paper</span>
+<p>Ren S, Sukul A, Liu H, <b>Wang J</b>, Binoy A, Berryman DE, Kopchick JJ, Zhu S. "Growth hormone signaling regulates sex-specific susceptibility to post-traumatic joint degeneration and pain." <i>Osteoarthritis and Cartilage</i>, published online November 22, 2026. <a href="https://doi.org/10.1016/j.joca.2026.11.010">doi:10.1016/j.joca.2026.11.010</a></p>
+<p>The study compared mice with altered growth hormone signaling (bGH, GHA, global GHR knockout and cartilage-specific GHR knockout) after a non-invasive ACL rupture. Joints were scored by histology (Safranin O/Fast Green, OARSI and Mankin) and by microCT of osteophytes and subchondral bone. My part was the histological image analysis and the statistics.</p>
+<span class="k">what I'm working on now</span>
+<p>Whether AI can predict histological OARSI grade from microCT, using paired CT and histology from the same knees at the 8- and 12-month timepoints. If it works, joints could be graded without cutting them into slides.</p>
+<span class="k">also</span>
+<ul><li>Built 2 posters for graduate-level symposiums</li><li>Picking the lab's new 3D printer</li></ul>
+</div></details>
 <p>Separately, I wrote a <a href="https://jlpm.amegroups.org/article/view/10964/html">review of machine learning in pathology</a> with Dr. Jieli Li at Ohio State, published in JLPM as first author. A second paper, on catching labeling errors in troponin testing, is in progress.</p>
+<details><summary>more on the review</summary><div class="more">
+<p>Wang J, Li J. "Machine learning in pathology and clinical laboratory medicine: a narrative review." <i>J Lab Precis Med</i> 2026;11:16. Received November 1, 2025, published online April 17, 2026. <a href="https://doi.org/10.21037/jlpm-2025-1-62">doi:10.21037/jlpm-2025-1-62</a></p>
+<p>It covers machine learning across four areas: diagnostic image analysis, biomarker and outcome prediction, workflow automation, and catching lab errors. We searched PubMed, Scopus, Web of Science and IEEE Xplore for work from 2010 to 2025. I collected and assembled the literature, and we analyzed and wrote it together.</p>
+<p>Next is a first-author manuscript on a machine learning model that flags labeling errors in troponin testing.</p>
+</div></details>
 <div class="papers">
   <a href="https://jlpm.amegroups.org/article/view/10964/html"><img src="img/paper-jlpm.jpg" alt="Journal page for the machine learning in pathology review" loading="lazy"><b>Machine learning in pathology and clinical laboratory medicine</b>JLPM, 2026 · first author</a>
   <a href="https://pubmed.ncbi.nlm.nih.gov/43068723/"><img src="img/paper-oac.jpg" alt="PubMed page for the growth hormone paper" loading="lazy"><b>Growth hormone signaling and post-traumatic joint degeneration</b>Osteoarthritis and Cartilage, 2026 · 4th author</a>
@@ -71,7 +101,36 @@ dialog button{all:unset;cursor:pointer;color:#fff;font-size:32px;padding:6px 12p
 
 <h2>building</h2>
 <p>I'm the founder of Cognate, a desktop app that turns raw microCT and histology scans into checked measurements. Tested code does the math, and a scientist approves every result. It's in development and backed by the Hack Club Fellows Fund.</p>
+<details><summary>more on Cognate</summary><div class="more">
+<span class="k">how it works</span>
+<ul>
+<li>Point it at a folder of scans. It only opens the folder you pick.</li>
+<li>Ask in plain words, like "bone volume in the tibia, same region for every sample."</li>
+<li>The AI only reads text and sets the run up. Tested pipeline code does every calculation.</li>
+<li>You check the result, adjust it and approve it. Nothing counts until you do.</li>
+<li>Every file, setting, pipeline version and approval goes into a signed run record, which also writes the methods paragraph.</li>
+</ul>
+<span class="k">under the hood</span>
+<p>An Electron desktop app with a local Python engine. Pipelines in progress: microCT bone volume, histology, gel analysis and 3D renders.</p>
+<span class="k">where it is</span>
+<p>In development and not yet tested on real lab data. Next is version 0.1 for my own lab and a side-by-side check against the numbers we measured by hand.</p>
+<span class="k">how it started</span>
+<p>It began as a hardware idea: a box that would let an AI drive old, offline lab computers. I switched to software so labs could use it without new hardware. The Fellows Fund backs it with ten weeks of mentorship and a final week in San Francisco.</p>
+</div></details>
 <p>At Hack Club Capitol I was one of 60 teens picked, and I led product and UI for <a href="https://gridaid.onrender.com/#c=39009">GridAid</a>, a map for siting backup power. I rebuilt it solo for the Congressional App Challenge, where it placed 2nd in Ohio's 12th district. I also won Most Impactful at High School I/O for <a href="https://github.com/h-ardy/night-shift">Night Shift</a>, a game you play with webcam face and hand tracking, and an Excellence Award at the Veritas AI International High School Hackathon.</p>
+<details><summary>more on the hackathons</summary><div class="more">
+<span class="k">GridAid</span>
+<ul>
+<li>Hack Club Capitol, Washington, DC, October 16–18, 2026. One of 60 teens accepted.</li>
+<li>Team of four. I ran product and UI design while a teammate led engineering.</li>
+<li>Afterward I rebuilt it alone in a new repo: a county map of backup power sites with coverage and costs, plus a logistics page.</li>
+<li>2nd place in Ohio's 12th district, Congressional App Challenge 2026. Hack Club also gave it a certificate for building, deploying and open-sourcing it.</li>
+</ul>
+<span class="k">Night Shift</span>
+<p>Most Impactful Award at High School I/O in Columbus, 2026. A game you play with your face and hands through a webcam. <a href="https://github.com/h-ardy/night-shift">Code</a></p>
+<span class="k">Veritas AI</span>
+<p>Excellence Award at the Veritas AI International High School Hackathon, November 21, 2026.</p>
+</div></details>
 <div class="row">
   <button data-cap="Cognate"><img src="img/cognate.jpg" alt="A 3D bone render from Cognate" loading="lazy"></button>
   <button data-cap="GridAid: the Athens County plan"><img src="img/gridaid-app.jpg" alt="GridAid map of backup power sites in Athens County" loading="lazy" style="object-position:50% 20%"></button>
@@ -79,7 +138,20 @@ dialog button{all:unset;cursor:pointer;color:#fff;font-size:32px;padding:6px 12p
 
 <h2>at home</h2>
 <p>When our district cut its gifted program, I started the Appalachian Puzzle Circle: free math events for kids, taught by high school volunteers. Year one had 7 events, 10+ volunteer instructors and a $1,000 grant from the Nelsonville Community Foundation. Our Math Captains team is now training for Math Kangaroo.</p>
+<details><summary>more on the puzzle circle</summary><div class="more">
+<ul>
+<li>Started after Alexander's gifted program was eliminated.</li>
+<li>For kids in grades 2–5 in Athens County, taught by high school volunteers at public libraries. Advisors include a math professor and PhD students.</li>
+<li>Year one: 7 open events, 4 at the Wells Library in Albany for elementary kids and 3 in neighborhoods for older students. Each event costs about $150.</li>
+<li>Supported by a $1,000 grant from the Nelsonville Community Foundation of the Foundation for Appalachian Ohio.</li>
+<li>Now: a steady cohort of 10 kids with weekly Zoom check-ins and monthly sessions. Our Math Captains compete in Math Kangaroo on March 18, 2027.</li>
+</ul>
+<p><a href="https://appalachianpuzzlecircles.com">appalachianpuzzlecircles.com</a></p>
+</div></details>
 <p>I'm also chapter president of Melodies 4 Medicine. We raised $300+ for Nationwide Children's Hospital at Ohio University's Lunar New Year Festival.</p>
+<details><summary>more on Melodies 4 Medicine</summary><div class="more">
+<p>Chapter president since 2025. We've held 3 open events that reached 50+ people. At Ohio University's Lunar New Year Festival I played piano and ran the fundraiser, which raised $300+ for Nationwide Children's Hospital.</p>
+</div></details>
 <div class="row">
   <button data-cap="Albany Puzzle Circle"><img src="img/puzzle-door.jpg" alt="Kids at the Albany Puzzle Circle" loading="lazy"></button>
   <button data-cap="Working through a puzzle"><img src="img/puzzle-help.jpg" alt="Hardy helping students at a puzzle circle session" loading="lazy" style="object-position:50% 30%"></button>
@@ -88,7 +160,40 @@ dialog button{all:unset;cursor:pointer;color:#fff;font-size:32px;padding:6px 12p
 
 <h2>everything else</h2>
 <p>My school offers no APs, so I taught myself Calculus AB (5), Biology (5) and Computer Science A (4) as a freshman. I'm 1 of 76 in my class, took the ACT in 8th grade (32, retaking), reached the NACLO Invitational round and qualified for AIME. At Ohio Model UN I won a Leadership Award, and our resolution was one of about 10 out of 144 to pass the General Assembly.</p>
+<details><summary>more on school and competitions</summary><div class="more">
+<span class="k">school</span>
+<ul>
+<li>GPA 4.0 unweighted, 5.0 weighted. Rank 1 of 76. AP Scholar.</li>
+<li>Self-studied AP Calculus AB (5), Biology (5) and Computer Science A (4) as a freshman. Now self-studying AP Chemistry, Microeconomics and Calculus BC.</li>
+<li>College Credit Plus: Calculus I in 8th grade and Statistics I at Ohio University. Harvard CS50P on my own.</li>
+<li>Accepted to Harvard Undergraduate Ventures-TECH as an 8th grader. Campersand math camp in 2026, with mentors from DeepMind, Berkeley and MIT.</li>
+</ul>
+<span class="k">competitions</span>
+<ul>
+<li>NACLO Invitational round as a freshman.</li>
+<li>AMC 10 score of 117, qualifying for AIME.</li>
+<li>Science Olympiad: 7th at state in Wright Stuff. This season I'm also building a self-adjusting hovercraft.</li>
+<li>Ohio Model UN, representing Bolivia: our resolution, C.A.S.A., on sealing adobe homes against Chagas disease, passed the General Assembly. I won a Leadership Award.</li>
+</ul>
+<span class="k">linguistics</span>
+<p>I'm helping an MIT student reconstruct Proto-Coastal Min, the ancestor of a group of Chinese languages. I collect data one rhyme group at a time and try the reconstruction each week for review.</p>
+</div></details>
 <p>I've played piano for twelve years: Juilliard Pre-College finalist, Ohio state champion, Denison International semifinalist. I also play varsity soccer, keep chickens, fish when I can, and host <span class="muted">Beyond the 5</span>, a podcast on self-studying APs.</p>
+<details><summary>more on music and the rest</summary><div class="more">
+<span class="k">piano</span>
+<ul>
+<li>Juilliard Pre-College finalist</li>
+<li>1st place, OhioMTA Buckeye State Auditions (2021)</li>
+<li>3rd place, Tell School of Music International Piano Competition at Millersville University (2021)</li>
+<li>Honorable Mention, MTNA Ohio, Junior Piano (2023)</li>
+<li>Denison International semifinalist</li>
+<li>Best Accompanist at Music in the Parks</li>
+<li>OhioMTA scholarships, 2022 and 2025</li>
+</ul>
+<p>Right now I'm working on the first movement of Rachmaninoff's Piano Concerto No. 2. I also play clarinet and cello.</p>
+<span class="k">outside</span>
+<p>Wing-back on the varsity soccer team. I keep chickens and fish whenever I can.</p>
+</div></details>
 
 <h2>lately</h2>
 <ul class="log">
